@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Experimental neuro-inspired builds by Siddharth Parmar.">
+  <title>Cool Builds | Siddharth Parmar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght:wght@400;500&family=Manrope:wght:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #102a2a;
+      --deep: #0a1f20;
+      --paper: #f3f1e8;
+      --mint: #a8d9bd;
+      --lime: #d7ea76;
+      --line: rgba(16,42,42,.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Manrope", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .nav {
+      position: fixed; z-index: 20; top: 18px; left: 50%; transform: translateX(-50%);
+      width: min(1180px, calc(100% - 36px)); height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px 0 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+      background: rgba(10,31,32,.88); color: #fff; backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; font-family: "Newsreader", serif; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13px; }
+    .nav-links a { opacity: .78; }
+    .nav-cta { padding: 13px 17px; border-radius: 999px; color: var(--deep) !important; background: var(--lime); opacity: 1 !important; font-weight: 700; }
+
+    header {
+      min-height: 430px; padding: 150px 7vw 70px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+      background: var(--deep); color: #fff;
+    }
+    .kicker { margin-bottom: 14px; color: var(--mint); font: 500 11px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font: 600 clamp(58px, 8vw, 108px)/.88 "Newsreader", serif; letter-spacing: -.06em; }
+    h1 em { color: var(--lime); font-style: italic; font-weight: 500; }
+    .header-copy { max-width: 390px; margin: 0 0 8px; color: rgba(255,255,255,.68); font-size: 15px; line-height: 1.7; }
+
+    main { padding: 80px 7vw 110px; }
+    .build { display: grid; grid-template-columns: .62fr 1.38fr; gap: clamp(28px, 5vw, 70px); padding: 56px 0; border-top: 1px solid var(--line); }
+    .build:first-child { padding-top: 0; border-top: 0; }
+    .build-number { color: #80908b; font: 500 11px "DM Mono", monospace; text-transform: uppercase; }
+    .build h2 { margin: 14px 0 18px; font: 600 clamp(38px, 5vw, 64px)/.94 "Newsreader", serif; letter-spacing: -.045em; }
+    .build-copy { max-width: 390px; color: #5d6c66; font-size: 14px; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .tags span { padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; font: 500 10px "DM Mono", monospace; text-transform: uppercase; }
+    .video-shell { overflow: hidden; position: relative; border-radius: 18px; background: var(--deep); box-shadow: 0 18px 50px rgba(16,42,42,.10); }
+    .video-shell video { display: block; width: 100%; max-height: 620px; aspect-ratio: 16 / 10; object-fit: contain; background: #061516; }
+    .video-label {
+      position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px; border: 1px solid rgba(255,255,255,.20); border-radius: 999px;
+      background: rgba(10,31,32,.76); color: #fff; backdrop-filter: blur(10px);
+      font: 500 10px "DM Mono", monospace; text-transform: uppercase;
+    }
+    .video-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+
+    footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; min-height: 230px; padding: 54px 7vw; background: var(--mint); }
+    footer h2 { margin: 0; font: 600 clamp(44px, 6vw, 76px)/.95 "Newsreader", serif; }
+    footer a { padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      header { min-height: 390px; align-items: flex-start; flex-direction: column; justify-content: flex-end; }
+      .build { grid-template-columns: 1fr; }
+      .build-copy { max-width: 620px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .nav { width: calc(100% - 24px); top: 12px; }
+      header { padding-inline: 24px; }
+      main { padding-inline: 24px; }
+      footer { padding-inline: 24px; }
+      .nav-cta { padding: 11px 13px; }
+      h1 { font-size: 58px; }
+      .build h2 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Back to portfolio">
+      <span class="brand-mark">SP</span><span>Siddharth Parmar</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#projects">Research</a>
+      <a class="nav-cta" href="mailto:siddharthparmar644@gmail.com">Let's connect</a>
+    </div>
+  </nav>
+
+  <header>
+    <div>
+      <div class="kicker">05 / Experiments &amp; prototypes</div>
+      <h1>Cool <em>builds.</em></h1>
+    </div>
+    <p class="header-copy">Experimental systems inspired by biological circuits—turning learned visual and motor behavior into control for robots and aerial systems.</p>
+  </header>
+
+  <main>
+    <article class="build">
+      <div>
+        <span class="build-number">Build 01 / fly circuit</span>
+        <h2>Learning to control a robotic arm</h2>
+        <p class="build-copy">A fly-circuit inspired control experiment exploring how compact neural pathways can learn actions and translate biological motor principles into robotic arm movement.</p>
+        <div class="tags"><span>Neural circuits</span><span>Motor control</span><span>Robotics</span><span>Learning</span></div>
+      </div>
+      <div class="video-shell">
+        <video controls preload="metadata" playsinline aria-label="Fly circuit controlling a robotic arm">
+          <source src="planned.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <div class="video-label"><i></i> Fly circuit · robotic arm</div>
+      </div>
+    </article>
+
+    <article class="build">
+      <div>
+        <span class="build-number">Build 02 / aerial navigation</span>
+        <h2>Connectome-guided drone dodging</h2>
+        <p class="build-copy">A visual-to-action prototype where a connectome-inspired circuit decides when to move and which direction to take, helping a drone avoid obstacles.</p>
+        <div class="tags"><span>Connectome</span><span>Drone control</span><span>Obstacle avoidance</span><span>Visual action</span></div>
+      </div>
+      <div class="video-shell">
+        <video controls preload="metadata" playsinline aria-label="Drone dodging obstacles using connectome-inspired control">
+          <source src="gf_dodge_late.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <div class="video-label"><i></i> When &amp; where to move</div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <h2>Back to the work.</h2>
+    <a href="index.html">View full portfolio ↗</a>
+  </footer>
+</body>
+</html>
